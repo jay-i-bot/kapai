@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=VT323&family=Press+Start+2P&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #0a1438;
+  --bg-water: #1a2858;
+  --bg-glow: #2d4080;
+  --sb-blue: #4a6bff;
+  --sb-blue-dk: #2d4080;
+  --sb-panel: #1a2858;
+  --inset: #050818;
+  --chips-from: #4dd6ff;
+  --chips-to: #2196f3;
+  --mult-from: #ff8844;
+  --mult-to: #ff3344;
+  --gold: #ffc857;
+  --money: #ffb030;
+  --btn-red: #ff3838;
+  --btn-orange: #ff8800;
+  --btn-green: #62d18b;
+  --btn-discard: #ff5544;
+  --text: #ffffff;
+  --text-dim: #c9d2e8;
+  --muted: #8a9bbf;
+  --paper-1: #fff8e1;
+  --paper-2: #f7e9c4;
+  --card-edge: #1a0f24;
+  --font-ui: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-num: 'VT323', monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--bg-deep);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pixel button base */
+.px-btn {
+  min-height: 52px;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+  border: 2px solid rgba(0,0,0,.35);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.px-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.1) saturate(1.15);
+}
+
+.px-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  filter: brightness(0.92);
+}
+
+.px-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.3);
+}
+
+/* Play button - green */
+.btn-play {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #059669 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 5px 0 #047857, 0 8px 18px rgba(52,211,153,.3);
+}
+
+/* Discard button - red */
+.btn-discard-style {
+  background: linear-gradient(180deg, #fb7185 0%, #ef4444 50%, #dc2626 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 5px 0 #991b1b, 0 8px 18px rgba(251,113,133,.3);
+}
+
+/* Sort button - ghost purple-blue */
+.btn-sort {
+  background: linear-gradient(180deg, rgba(99,102,241,.28) 0%, rgba(67,56,202,.20) 100%);
+  border-color: rgba(99,102,241,.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+/* Settings button - orange */
+.btn-settings {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 0 #92400e, 0 8px 18px rgba(251,191,36,.3);
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 20px;
+  border-radius: 10px;
+}
+
+/* Shop skip button - blue-purple */
+.btn-skip {
+  background: linear-gradient(180deg, #818cf8 0%, #6366f1 50%, #4338ca 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 5px 0 #312e81, 0 8px 18px rgba(129,140,248,.3);
+}
+
+/* AI button - purple */
+.btn-ai {
+  background: linear-gradient(180deg, #c084fc 0%, #a855f7 50%, #7e22ce 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 5px 0 #581c87, 0 8px 18px rgba(192,132,252,.3);
+}
+
+/* Restart button - red */
+.btn-restart {
+  background: linear-gradient(180deg, #fb7185 0%, #ef4444 50%, #dc2626 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 5px 0 #991b1b, 0 8px 18px rgba(251,113,133,.3);
+}
+
+/* Purchase button */
+.btn-buy {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #059669 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 0 #047857, 0 6px 14px rgba(52,211,153,.3);
+  min-height: 44px;
+  font-size: 14px;
+  padding: 10px 16px;
+  min-height: 44px;
+  letter-spacing: 1px;
+}
+
+/* AI pulsing animation */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 5px 0 #581c87, 0 0 8px rgba(168,85,247,.6); transform: scale(1); }
+  50% { box-shadow: 0 5px 0 #581c87, 0 0 20px rgba(168,85,247,.9); transform: scale(1.05); }
+}
+
+.ai-thinking {
+  animation: pulseGlow 1s ease-in-out infinite !important;
+}
+
+/* Score popup */
+@keyframes scorePopIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Progress bar fill */
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+/* Scrollbar hide */
+::-webkit-scrollbar { display: none; }

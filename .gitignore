@@ -1,0 +1,19 @@
+# 通用
+.DS_Store
+*.log
+.env*
+
+# Node / Web 前端
+node_modules/
+dist/
+dist-ssr/
+*.local
+build/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 备份目录（仅本地参考用）
+my-skills-backup/
