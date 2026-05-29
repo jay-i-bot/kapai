@@ -7,6 +7,19 @@ import { calculateScore } from './game/scoring';
 import { findBestPlay } from './game/ai';
 import { getRandomShopJokers } from './game/jokers';
 import { useSettings } from './hooks/useSettings';
+import {
+  setVolume,
+  playCardSelect,
+  playPlayCards,
+  playScoreTick,
+  playJokerTrigger,
+  playScoreExplode,
+  playDeal,
+  playDiscard,
+  playBuyJoker,
+  playWin,
+  playLose,
+} from './game/audio';
 import { Sidebar } from './components/Sidebar';
 import { JokerArea } from './components/JokerArea';
 import { PlayArea } from './components/PlayArea';
@@ -78,6 +91,11 @@ export default function App() {
   const [scorePopup, setScorePopup] = useState<{ chips: number; mult: number; total: number } | null>(null);
 
   const { settings, updateSettings, getAnimMultiplier } = useSettings();
+
+  // 同步 sfxVolume 到音效引擎（settings 变化时 + 初始化时）
+  useEffect(() => {
+    setVolume(settings.sfxVolume);
+  }, [settings.sfxVolume]);
 
   // Refs for animation targets
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -170,6 +188,9 @@ export default function App() {
         const delay = idx * 0.06 * mult;
         const dur = 0.4 * mult;
 
+        // 错峰播放发牌音，与飞入动画同步
+        setTimeout(() => playDeal(), delay * 1000);
+
         gsap.fromTo(clone,
           { x: 0, y: 0, opacity: 0.8, scale: 0.85 },
           {
@@ -207,6 +228,7 @@ export default function App() {
       if (prev.isAnimating) return prev;
       const alreadySelected = prev.selectedIds.includes(cardId);
       if (!alreadySelected && prev.selectedIds.length >= 5) return prev;
+      playCardSelect();
       return {
         ...prev,
         selectedIds: alreadySelected
@@ -220,6 +242,7 @@ export default function App() {
 
   async function doPlay(currentState: GameState) {
     if (currentState.isAnimating || currentState.selectedIds.length === 0) return;
+    playPlayCards();
 
     const playedCards = currentState.hand.filter(c => currentState.selectedIds.includes(c.id));
     const remainingHand = currentState.hand.filter(c => !currentState.selectedIds.includes(c.id));
@@ -315,6 +338,7 @@ export default function App() {
           ease: 'power1.out',
         });
         runningChips += card.value;
+        playScoreTick(i);
         spawnFlyText(`+${card.value}`, '#4dd6ff', chipsEl);
         setState(prev => ({ ...prev, currentChips: runningChips }));
       }
@@ -335,6 +359,7 @@ export default function App() {
       if (after.chips !== beforeChips || after.mult !== beforeMult) {
         const jokerEl = jokerRefs.current[ji];
         if (jokerEl) {
+          playJokerTrigger();
           gsap.timeline()
             .to(jokerEl, {
               y: -18,
@@ -369,6 +394,7 @@ export default function App() {
     // Step 5: Score popup (+180ms)
     await new Promise(r => setTimeout(r, 180 * animMult));
     const total = finalChips * finalMult;
+    playScoreExplode();
     setScorePopup({ chips: finalChips, mult: finalMult, total });
 
     // Step 6: Animate score counter
@@ -419,12 +445,14 @@ export default function App() {
       newMoney = currentState.money + reward;
       if (currentState.currentBlindIndex >= BLINDS.length - 1) {
         newPhase = 'won';
+        playWin();
       } else {
         newPhase = 'shop';
         newShopJokers = getRandomShopJokers(currentState.ownedJokers);
       }
     } else if (newHandsLeft <= 0) {
       newPhase = 'lost';
+      playLose();
     }
 
     setState(prev => ({
@@ -463,6 +491,7 @@ export default function App() {
   async function handleDiscard() {
     const currentState = stateRef.current;
     if (currentState.isAnimating || currentState.selectedIds.length === 0 || currentState.discardsLeft <= 0) return;
+    playDiscard();
 
     const discardedCards = currentState.hand.filter(c => currentState.selectedIds.includes(c.id));
     const remainingHand = currentState.hand.filter(c => !currentState.selectedIds.includes(c.id));
@@ -556,6 +585,7 @@ export default function App() {
     setState(prev => {
       if (prev.money < joker.price || prev.ownedJokers.length >= MAX_JOKERS) return prev;
       if (prev.soldJokerIds.includes(joker.id)) return prev;
+      playBuyJoker();
       return {
         ...prev,
         money: prev.money - joker.price,
