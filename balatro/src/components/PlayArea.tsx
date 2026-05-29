@@ -99,7 +99,7 @@ export const PlayArea: React.FC<Props> = ({ playedCards, handTypeName, deckCount
                 left: offset * 2,
                 boxShadow: '0 2px 8px rgba(0,0,0,.5)',
                 overflow: 'hidden',
-                backgroundImage: 'url(/kabei.jpg)',
+                backgroundImage: `url(${import.meta.env.BASE_URL}kabei.jpg)`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
               }}
