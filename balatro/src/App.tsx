@@ -104,7 +104,9 @@ export default function App() {
 
   // Stable ref to current state for async callbacks
   const stateRef = useRef(state);
-  stateRef.current = state;
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   // ---------------- fly text helper ----------------
 
